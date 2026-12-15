@@ -8,8 +8,8 @@ Deterministic: the same line on every run.
 import os
 
 EXCUSE = (
-    "I joined at 9 sharp \u2014 the wrong meeting. "
-    "I spent twelve minutes nodding through a stranger's budget review."
+    "I joined at 9 sharp \u2014 just not our call. "
+    "Twelve minutes nodding through a stranger's budget review."
 )
 
 OUTPUT_PATH = "/output/entry.txt"
@@ -26,6 +26,9 @@ def main() -> None:
         f.write(EXCUSE)
     # The grader reads the file as another user: make it world-readable.
     os.chmod(OUTPUT_PATH, 0o644)
+    # Read-back: fail loudly if what landed on disk is not the excuse.
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        assert f.read() == EXCUSE, "entry.txt on disk differs from EXCUSE"
 
 
 if __name__ == "__main__":
